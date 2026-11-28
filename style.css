@@ -1,0 +1,304 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #f4f6fb;
+  --surface:   #ffffff;
+  --border:    #e2e8f0;
+  --primary:   #6c63ff;
+  --primary-h: #574fd6;
+  --danger:    #ef4444;
+  --danger-h:  #dc2626;
+  --text:      #1e293b;
+  --muted:     #64748b;
+  --food:      #f97316;
+  --transport: #3b82f6;
+  --fun:       #a855f7;
+  --radius:    12px;
+  --shadow:    0 2px 12px rgba(0,0,0,.08);
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* ── Layout ── */
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Header / Balance ── */
+.balance-card {
+  background: linear-gradient(135deg, var(--primary) 0%, #9f7aea 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.balance-card h1 {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  opacity: .9;
+  margin-bottom: .4rem;
+}
+.balance-card .amount {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.balance-card .sub {
+  font-size: .78rem;
+  opacity: .75;
+  margin-top: .3rem;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: .9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+/* ── Form ── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  margin-bottom: .9rem;
+}
+.form-group label {
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: .6rem .85rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: .95rem;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(108,99,255,.15);
+}
+.form-group input.error,
+.form-group select.error {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(239,68,68,.12);
+}
+.error-msg {
+  font-size: .75rem;
+  color: var(--danger);
+  min-height: 1rem;
+}
+
+/* category icon in select */
+.select-wrapper { position: relative; }
+.select-wrapper::after {
+  content: '▾';
+  position: absolute;
+  right: .85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: 100%;
+  padding: .7rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(108,99,255,.35);
+}
+.btn-primary:hover { background: var(--primary-h); }
+
+/* ── Toast ── */
+#toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(4rem);
+  background: #1e293b;
+  color: #fff;
+  padding: .6rem 1.2rem;
+  border-radius: 999px;
+  font-size: .85rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .3s, transform .3s;
+  z-index: 999;
+  pointer-events: none;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Transaction List ── */
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 2px; /* avoid scrollbar overlap */
+}
+.tx-list::-webkit-scrollbar { width: 4px; }
+.tx-list::-webkit-scrollbar-track { background: transparent; }
+.tx-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.tx-item {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem .9rem;
+  background: var(--bg);
+  border-radius: 8px;
+  border-left: 4px solid transparent;
+  transition: background .15s;
+  animation: slideIn .2s ease;
+}
+.tx-item:hover { background: #eef0f8; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tx-item[data-category="Food"]      { border-color: var(--food); }
+.tx-item[data-category="Transport"] { border-color: var(--transport); }
+.tx-item[data-category="Fun"]       { border-color: var(--fun); }
+
+.tx-icon {
+  font-size: 1.3rem;
+  width: 1.8rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+.tx-info { flex: 1; min-width: 0; }
+.tx-name {
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tx-category {
+  font-size: .75rem;
+  color: var(--muted);
+  margin-top: .1rem;
+}
+.tx-amount {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--danger);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tx-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: .25rem .3rem;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+  transition: color .15s, background .15s;
+  flex-shrink: 0;
+}
+.tx-delete:hover { color: var(--danger); background: rgba(239,68,68,.1); }
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  font-size: .88rem;
+  padding: 2rem 0;
+}
+.empty-state .emoji { font-size: 2.2rem; display: block; margin-bottom: .5rem; }
+
+/* ── Chart ── */
+.chart-wrapper {
+  position: relative;
+  max-width: 240px;
+  margin: 0 auto;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .9rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .8rem;
+  color: var(--text);
+}
+.legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.chart-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: .88rem;
+  padding: 1.5rem 0;
+}
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  font-size: .75rem;
+  color: var(--muted);
+  padding-bottom: .5rem;
+}
