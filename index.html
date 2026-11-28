@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Balance Card -->
+  <div class="balance-card">
+    <h1>💸 Total Spent</h1>
+    <div class="amount" id="total-balance">Rp 0</div>
+    <div class="sub" id="tx-count">No transactions yet</div>
+  </div>
+
+  <!-- Add Transaction Form -->
+  <div class="card">
+    <p class="card-title">Add Transaction</p>
+
+    <div class="form-group">
+      <label for="item-name">Item Name</label>
+      <input type="text" id="item-name" placeholder="e.g. Lunch, Grab ride…" autocomplete="off" />
+      <span class="error-msg" id="err-name"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="amount">Amount (Rp)</label>
+      <input type="number" id="amount" placeholder="e.g. 25000" min="1" />
+      <span class="error-msg" id="err-amount"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category</label>
+      <div class="select-wrapper">
+        <select id="category">
+          <option value="">— Select category —</option>
+          <option value="Food">🍔 Food</option>
+          <option value="Transport">🚌 Transport</option>
+          <option value="Fun">🎉 Fun</option>
+        </select>
+      </div>
+      <span class="error-msg" id="err-category"></span>
+    </div>
+
+    <button class="btn btn-primary" id="add-btn">
+      <span>＋</span> Add Transaction
+    </button>
+  </div>
+
+  <!-- Transaction List -->
+  <div class="card">
+    <p class="card-title">Transaction History</p>
+    <div class="tx-list" id="tx-list">
+      <div class="empty-state">
+        <span class="emoji">🧾</span>
+        No transactions yet. Add one above!
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="card">
+    <p class="card-title">Spending by Category</p>
+    <div id="chart-container">
+      <div class="chart-empty" id="chart-empty">
+        <span style="font-size:2rem;display:block;margin-bottom:.5rem">📊</span>
+        Add transactions to see your chart.
+      </div>
+      <div id="chart-visible" style="display:none">
+        <div class="chart-wrapper">
+          <canvas id="spending-chart"></canvas>
+        </div>
+        <div class="chart-legend" id="chart-legend"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Expense &amp; Budget Visualizer · Data saved locally</footer>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
